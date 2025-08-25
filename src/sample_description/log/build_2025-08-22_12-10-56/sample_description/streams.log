@@ -1,0 +1,45 @@
+[0.019s] Invoking command in '/home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/build/sample_description': /usr/bin/cmake --build /home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/build/sample_description -- -j6 -l6
+[0.047s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.205s] -- Found ament_lint_auto: 0.12.14 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[0.286s] Error parsing '/home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/package.xml':
+[0.363s] Traceback (most recent call last):
+[0.364s]   File "/usr/lib/python3/dist-packages/catkin_pkg/package.py", line 610, in parse_package_string
+[0.366s]     root = dom.parseString(data)
+[0.366s]   File "/usr/lib/python3.10/xml/dom/minidom.py", line 2000, in parseString
+[0.366s]     return expatbuilder.parseString(string)
+[0.366s]   File "/usr/lib/python3.10/xml/dom/expatbuilder.py", line 925, in parseString
+[0.367s]     return builder.parseString(string)
+[0.367s]   File "/usr/lib/python3.10/xml/dom/expatbuilder.py", line 223, in parseString
+[0.367s]     parser.Parse(string, True)
+[0.367s] xml.parsers.expat.ExpatError: mismatched tag: line 7, column 57
+[0.367s] 
+[0.367s] During handling of the above exception, another exception occurred:
+[0.367s] 
+[0.368s] Traceback (most recent call last):
+[0.368s]   File "/opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py", line 150, in <module>
+[0.368s]     main()
+[0.368s]   File "/opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py", line 53, in main
+[0.368s]     raise e
+[0.368s]   File "/opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py", line 49, in main
+[0.368s]     package = parse_package_string(
+[0.368s]   File "/usr/lib/python3/dist-packages/catkin_pkg/package.py", line 612, in parse_package_string
+[0.368s]     raise InvalidPackage('The manifest contains invalid XML:\n%s' % ex, filename)
+[0.368s] catkin_pkg.package.InvalidPackage: Error(s) in package '/home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/package.xml':
+[0.368s] The manifest contains invalid XML:
+[0.368s] mismatched tag: line 7, column 57
+[0.385s] [31mCMake Error at /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:95 (message):
+[0.386s]   execute_process(/usr/bin/python3
+[0.386s]   /opt/ros/humble/share/ament_cmake_core/cmake/core/package_xml_2_cmake.py
+[0.386s]   /home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/package.xml
+[0.387s]   /home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/build/sample_description/ament_cmake_core/package.cmake)
+[0.387s]   returned error code 1
+[0.387s] Call Stack (most recent call first):
+[0.387s]   /opt/ros/humble/share/ament_cmake_core/cmake/core/ament_package_xml.cmake:49 (_ament_package_xml)
+[0.387s]   /opt/ros/humble/share/ament_lint_auto/cmake/ament_lint_auto_find_test_dependencies.cmake:31 (ament_package_xml)
+[0.387s]   CMakeLists.txt:23 (ament_lint_auto_find_test_dependencies)
+[0.387s] 
+[0.387s] [0m
+[0.387s] -- Configuring incomplete, errors occurred!
+[0.387s] See also "/home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/build/sample_description/CMakeFiles/CMakeOutput.log".
+[0.389s] gmake: *** [Makefile:226: cmake_check_build_system] Error 1
+[0.392s] Invoked command in '/home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/build/sample_description' returned '2': /usr/bin/cmake --build /home/iamayaanaatif/ROS2-Training/ros2_boilerplates/robot_in_simulation/src/sample_description/build/sample_description -- -j6 -l6

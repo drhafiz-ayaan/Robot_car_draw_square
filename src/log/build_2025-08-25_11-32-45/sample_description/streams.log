@@ -1,0 +1,5 @@
+[0.032s] Invoking command in '/home/iamayaanaatif/Robot-car/src/build/sample_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/iamayaanaatif/Robot-car/src/build/sample_description -- -j6 -l6
+[0.079s] [0mCMake Error: The source directory "/home/iamayaanaatif/Robot-car/src/sample_description" does not appear to contain CMakeLists.txt.
+[0.079s] Specify --help for usage, or press the help button on the CMake GUI.[0m
+[0.081s] gmake: *** [Makefile:226: cmake_check_build_system] Error 1
+[0.085s] Invoked command in '/home/iamayaanaatif/Robot-car/src/build/sample_description' returned '2': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/iamayaanaatif/Robot-car/src/build/sample_description -- -j6 -l6

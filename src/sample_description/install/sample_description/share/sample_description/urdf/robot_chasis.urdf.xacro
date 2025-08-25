@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="sample_description">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0325253323407812 -0.0170695439169662 0.0224863114776218"
+        rpy="0 0 0" />
+      <mass
+        value="0.106744790755203" />
+      <inertia
+        ixx="8.59515359763393E-05"
+        ixy="4.2047586166045E-08"
+        ixz="-4.81571759333074E-11"
+        iyy="6.1268286912042E-05"
+        iyz="-5.53084952428259E-14"
+        izz="0.000143508787683028" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sample_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sample_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="wheel_link_right">
+    <inertial>
+      <origin
+        xyz="0.017508199915977 -1.14506624668276E-12 -8.63979027210249E-13"
+        rpy="0 0 0" />
+      <mass
+        value="0.385546090325619" />
+      <inertia
+        ixx="0.000313637299822106"
+        ixy="6.16104327396683E-16"
+        ixz="-1.65388982715331E-15"
+        iyy="0.000191917333762331"
+        iyz="5.73174488083185E-11"
+        izz="0.000191917736444135" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sample_description/meshes/wheel_link_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sample_description/meshes/wheel_link_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint_2"
+    type="continuous">
+    <origin
+      xyz="-0.074495 -0.0057268 -0.0092562"
+      rpy="-2.7079 0 3.1416" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_link_right" />
+    <axis
+      xyz="1 0 0" />
+  </joint>
+  <link
+    name="wheel_link_left">
+    <inertial>
+      <origin
+        xyz="0.0175081999159852 -1.14317756649829E-12 -8.58551511134786E-13"
+        rpy="0 0 0" />
+      <mass
+        value="0.385546090286261" />
+      <inertia
+        ixx="0.000313637299813608"
+        ixy="6.15310314332321E-16"
+        ixz="-1.65509795893488E-15"
+        iyy="0.00019191733375547"
+        iyz="5.73174504244574E-11"
+        izz="0.000191917736437291" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sample_description/meshes/wheel_link_left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://sample_description/meshes/wheel_link_left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="join_1"
+    type="continuous">
+    <origin
+      xyz="0.0093449 -0.0057268 -0.0092562"
+      rpy="1.3508 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_link_left" />
+    <axis
+      xyz="-1 0 0" />
+  </joint>
+
+
+  <ros2_control name="IgnitionSystem" type="system">
+        <hardware>
+          <plugin>ign_ros2_control/IgnitionSystem</plugin>
+        </hardware>
+
+        <joint name="join_1">
+            <command_interface name="velocity">
+            </command_interface>
+            <state_interface name="position">
+            </state_interface>
+            <state_interface name="velocity">
+            </state_interface>
+        </joint>
+
+        <joint name="joint_2">
+            <command_interface name="velocity">
+            </command_interface>
+            <state_interface name="position">
+            </state_interface>
+            <state_interface name="velocity">
+            </state_interface>
+        </joint>
+
+
+    </ros2_control>
+
+  <gazebo>
+    <!-- Joint state publisher -->
+    <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+      <parameters>$(find sample_description)/config/sample_robot_controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>

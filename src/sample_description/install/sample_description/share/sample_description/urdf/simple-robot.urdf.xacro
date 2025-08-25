@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<robot name="fancy_drone" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Materials -->
+  <material name="black">
+    <color rgba="0.1 0.1 0.1 1"/>
+  </material>
+  <material name="white">
+    <color rgba="1 1 1 1"/>
+  </material>
+  <material name="blue_glow">
+    <color rgba="0.2 0.4 1 0.8"/>
+  </material>
+
+  <!-- Main Body -->
+  <link name="base_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.15" length="0.05"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.15" length="0.05"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.02"/>
+    </inertial>
+  </link>
+
+  <!-- 4 Arms -->
+  <xacro:macro name="drone_arm" params="prefix x y z">
+    <link name="${prefix}_arm">
+      <visual>
+        <geometry>
+          <box size="0.3 0.02 0.02"/>
+        </geometry>
+        <material name="black"/>
+      </visual>
+    </link>
+    <joint name="${prefix}_arm_joint" type="fixed">
+      <parent link="base_link"/>
+      <child link="${prefix}_arm"/>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 ${atan2(y,x)}"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:drone_arm prefix="front_left" x="0.1" y="0.1" z="0"/>
+  <xacro:drone_arm prefix="front_right" x="0.1" y="-0.1" z="0"/>
+  <xacro:drone_arm prefix="back_left" x="-0.1" y="0.1" z="0"/>
+  <xacro:drone_arm prefix="back_right" x="-0.1" y="-0.1" z="0"/>
+
+  <!-- 4 Propellers -->
+  <xacro:macro name="propeller" params="prefix x y z">
+    <link name="${prefix}_propeller">
+      <visual>
+        <geometry>
+          <cylinder radius="0.08" length="0.01"/>
+        </geometry>
+        <material name="blue_glow"/>
+      </visual>
+      <inertial>
+      <mass value="10.0"/>
+      <inertia ixx="0.01" ixy="0" ixz="0" iyy="0.01" iyz="0" izz="0.02"/>
+    </inertial>
+    </link>
+    <joint name="${prefix}_propeller_joint" type="continuous">
+      <parent link="${prefix}_arm"/>
+      <child link="${prefix}_propeller"/>
+      <origin xyz="0.15 0 0.02" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+
+  </xacro:macro>
+
+  <xacro:propeller prefix="front_left" x="0.1" y="0.1" z="0"/>
+  <xacro:propeller prefix="front_right" x="0.1" y="-0.1" z="0"/>
+  <xacro:propeller prefix="back_left" x="-0.1" y="0.1" z="0"/>
+  <xacro:propeller prefix="back_right" x="-0.1" y="-0.1" z="0"/>
+
+  <!-- Camera -->
+  <link name="camera">
+    <visual>
+      <geometry>
+        <box size="0.03 0.05 0.03"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+  </link>
+  <joint name="camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="camera"/>
+    <origin xyz="0.1 0 0" rpy="0 -0.3 0"/>
+  </joint>
+
+  <!-- Gazebo Control Plugin -->
+
+
+</robot>

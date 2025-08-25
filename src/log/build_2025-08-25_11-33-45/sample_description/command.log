@@ -1,0 +1,4 @@
+Invoking command in '/home/iamayaanaatif/Robot-car/src/build/sample_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/iamayaanaatif/Robot-car/src/build/sample_description -- -j6 -l6
+Invoked command in '/home/iamayaanaatif/Robot-car/src/build/sample_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/iamayaanaatif/Robot-car/src/build/sample_description -- -j6 -l6
+Invoking command in '/home/iamayaanaatif/Robot-car/src/build/sample_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/iamayaanaatif/Robot-car/src/build/sample_description
+Invoked command in '/home/iamayaanaatif/Robot-car/src/build/sample_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/iamayaanaatif/Robot-car/src/build/sample_description
